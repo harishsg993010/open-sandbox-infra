@@ -1,0 +1,81 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/orchestrator",
+    "crates/vm-backend-firecracker",
+    "crates/sandbox-types",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Sandbox Orchestrator Team"]
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+tokio-stream = "0.1"
+
+# Web framework
+axum = { version = "0.7", features = ["ws", "macros"] }
+axum-extra = { version = "0.9", features = ["typed-header"] }
+tower = { version = "0.4", features = ["util", "timeout"] }
+tower-http = { version = "0.5", features = ["trace", "cors", "request-id"] }
+hyper = { version = "1.1", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+http-body-util = "0.1"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio", "sqlite", "postgres", "uuid", "chrono", "json"] }
+
+# Configuration
+config = "0.14"
+figment = { version = "0.10", features = ["toml", "env"] }
+
+# CLI
+clap = { version = "4.4", features = ["derive", "env"] }
+
+# Logging/Tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Utilities
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+async-trait = "0.1"
+futures = "0.3"
+futures-util = "0.3"
+bytes = "1.5"
+parking_lot = "0.12"
+dashmap = "5.5"
+
+# Security
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.21"
+
+# Unix-specific
+nix = { version = "0.27", features = ["process", "signal", "fs"] }
+libc = "0.2"
+
+# HTTP client for Unix sockets
+hyperlocal = "0.9"
+
+# Internal crates
+sandbox-types = { path = "crates/sandbox-types" }
+vm-backend-firecracker = { path = "crates/vm-backend-firecracker" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3

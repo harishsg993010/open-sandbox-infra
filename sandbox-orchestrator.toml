@@ -1,0 +1,75 @@
+# Sandbox Orchestrator Configuration
+# This file configures the sandbox orchestrator service.
+# Values can be overridden by environment variables with SANDBOX_ prefix.
+
+[http]
+# Bind address for the HTTP server
+bind = "0.0.0.0"
+# Port number
+port = 8080
+# Request timeout in seconds
+request_timeout_secs = 300
+# Enable CORS
+cors_enabled = true
+# Allowed CORS origins (empty = allow all)
+cors_origins = []
+
+[db]
+# Database URL (SQLite or PostgreSQL)
+# SQLite: "sqlite:sandbox-orchestrator.db?mode=rwc"
+# PostgreSQL: "postgres://user:pass@localhost/sandbox"
+url = "sqlite:sandbox-orchestrator.db?mode=rwc"
+# Maximum database connections
+max_connections = 10
+# Minimum database connections
+min_connections = 1
+# Connection timeout in seconds
+connect_timeout_secs = 30
+# Run migrations on startup
+run_migrations = true
+
+[paths]
+# Path to Firecracker binary
+firecracker_binary = "/usr/bin/firecracker"
+# Path to jailer binary (optional, for production)
+# jailer_binary = "/usr/bin/jailer"
+# Path to Linux kernel image (vmlinux)
+kernel_image = "/var/lib/sandbox-orchestrator/vmlinux"
+# Path to root filesystem image (ext4)
+rootfs_image = "/var/lib/sandbox-orchestrator/rootfs.ext4"
+# Base directory for VM state files
+vm_state_base_dir = "/var/lib/sandbox-orchestrator/vms"
+
+[limits]
+# Default memory in MB
+default_memory_mb = 128
+# Maximum memory in MB
+max_memory_mb = 2048
+# Default CPU cores
+default_cpu = 1.0
+# Maximum CPU cores
+max_cpu = 4.0
+# Default timeout in milliseconds
+default_timeout_ms = 30000
+# Maximum timeout in milliseconds
+max_timeout_ms = 300000
+# Sandbox idle timeout in seconds (sandboxes will be cleaned up after this)
+sandbox_idle_timeout_secs = 300
+
+[tenant]
+# Maximum sandboxes per tenant
+max_sandboxes = 10
+# Maximum concurrent jobs per tenant
+max_concurrency = 5
+# Default API rate limit (requests per minute)
+default_rate_limit = 100
+
+[logging]
+# Log level: trace, debug, info, warn, error
+level = "info"
+# Log format: json, pretty
+format = "pretty"
+# Include timestamps in logs
+timestamps = true
+# Include file/line in logs
+file_line = false
